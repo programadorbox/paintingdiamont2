@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Diamond Painting — Colección Animal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="fx-layer" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-gem">💎</span>
+        <span class="brand-name">Diamond Pastel</span>
+      </div>
+
+      <div class="top-stats">
+        <div class="stat-chip combo" title="Cada 10 aciertos: celebración">
+          <span>✨</span><span id="combo-count">0/10</span>
+        </div>
+        <div class="stat-chip prog" title="Avance de la lámina">
+          <span id="progress-text">0%</span>
+        </div>
+        <button id="btn-sound" class="icon-btn" type="button" aria-label="Sonido">🔊</button>
+      </div>
+    </header>
+
+    <!-- LISTA DESPLEGABLE CON MINIATURAS (NO ES POP-UP) -->
+    <section class="selector-wrap">
+      <button id="dropdown-toggle" class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="gallery-panel">
+        <div class="selected-preview">
+          <canvas id="selected-thumb" class="thumb-canvas" width="44" height="44"></canvas>
+          <div class="selected-info">
+            <span id="selected-cat" class="selected-cat">Aves</span>
+            <strong id="selected-title">Ave Tropical</strong>
+          </div>
+        </div>
+        <div class="toggle-right">
+          <span class="toggle-label">Cambiar lámina</span>
+          <span class="chevron" id="dropdown-chevron">▾</span>
+        </div>
+      </button>
+
+      <div id="gallery-panel" class="gallery-panel" hidden>
+        <div id="category-tabs" class="category-tabs"></div>
+        <div id="gallery-list" class="gallery-list"></div>
+      </div>
+    </section>
+
+    <!-- ÁREA DE TRABAJO ADAPTATIVA (MÓVIL / TABLET / ESCRITORIO) -->
+    <main class="workspace">
+      <section class="card canvas-card">
+        <div class="canvas-toolbar">
+          <div class="canvas-meta">
+            <h1 id="board-title">Ave Tropical</h1>
+            <span id="board-category" class="cat-badge">Aves</span>
+          </div>
+          <div class="toolbar-actions">
+            <button id="btn-zoom-out" class="btn-soft" type="button" title="Alejar">−</button>
+            <span id="zoom-label" class="zoom-label">100%</span>
+            <button id="btn-zoom-in" class="btn-soft" type="button" title="Acercar">+</button>
+            <button id="btn-reset" class="btn-soft" type="button" title="Limpiar lámina">↺</button>
+          </div>
+        </div>
+
+        <div class="canvas-scroll" id="canvas-scroll">
+          <canvas id="diamond-canvas"></canvas>
+        </div>
+      </section>
+
+      <!-- BANDEJA DE COLORES: STICKY ABAJO EN MÓVIL, LATERAL EN TABLET/PC -->
+      <aside class="card palette-card" aria-label="Bandeja de colores">
+        <div class="palette-head">
+          <h2>Colores</h2>
+          <span id="active-color-pill" class="active-color-pill"></span>
+        </div>
+        <div id="palette-list" class="palette-list"></div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
